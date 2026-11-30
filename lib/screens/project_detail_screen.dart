@@ -22,7 +22,8 @@ class ProjectDetailScreen extends StatelessWidget {
                   project.projectImageUrl,
                   width: double.infinity,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
+                  errorBuilder: (context, error, stackTrace) =>
+                      const SizedBox.shrink(),
                 ),
               ),
               const SizedBox(height: 16),

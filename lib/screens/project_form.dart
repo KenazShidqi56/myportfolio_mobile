@@ -53,9 +53,9 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
 
     try {
       final created = await context.read<ApiClient>().createProject(
-            newProject,
-            token: token,
-          );
+        newProject,
+        token: token,
+      );
       if (!mounted) return;
 
       await showDialog<void>(
@@ -104,15 +104,16 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to save project (HTTP ${e.statusCode}): ${e.message}'),
+            content: Text(
+              'Failed to save project (HTTP ${e.statusCode}): ${e.message}',
+            ),
           ),
         );
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
     } finally {
       if (mounted) {
         setState(() {

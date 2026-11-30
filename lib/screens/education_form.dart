@@ -68,9 +68,9 @@ class _EducationFormPageState extends State<EducationFormPage> {
 
     try {
       await context.read<ApiClient>().createEducation(
-            newEducation,
-            token: token,
-          );
+        newEducation,
+        token: token,
+      );
       if (!mounted) return;
 
       await showDialog<void>(
@@ -123,9 +123,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
+        ..showSnackBar(SnackBar(content: Text('Error: $e')));
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);

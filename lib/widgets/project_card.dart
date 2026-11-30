@@ -37,9 +37,7 @@ class ItemCard extends StatelessWidget {
             final allowed = await ensureLoggedIn(context);
             if (!allowed) return;
             navigator.push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ProjectFormPage(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const ProjectFormPage()),
             );
           } else if (item.name == 'Logout') {
             final authState = context.read<AuthState>();

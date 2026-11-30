@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:myportfolio_mobile/config.dart';
 import 'package:myportfolio_mobile/models/education.dart';
@@ -15,7 +16,7 @@ class ApiException implements Exception {
 
 class ApiClient {
   ApiClient({http.Client? client, this.baseUrl = apiBaseUrl})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   final http.Client _client;
   final String baseUrl;
@@ -61,10 +62,7 @@ class ApiClient {
         'Accept': 'application/json',
         'Content-Type': 'application/json; charset=UTF-8',
       },
-      body: jsonEncode({
-        'username': username,
-        'password': password,
-      }),
+      body: jsonEncode({'username': username, 'password': password}),
     );
     _ensureSuccess(response);
 
@@ -75,10 +73,7 @@ class ApiClient {
   Future<void> logout({required String token}) async {
     final response = await _client.post(
       _uri('/api/v1/auth/logout/'),
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Token $token',
-      },
+      headers: {'Accept': 'application/json', 'Authorization': 'Token $token'},
     );
     _ensureSuccess(response);
   }
@@ -93,7 +88,9 @@ class ApiClient {
   // --- Education Endpoints (Assignment 9) ---
   Future<List<Education>> getEducations() async {
     final response = await _client.get(
-      _uri('/api/v1/educations/'), // Adjust path if your DRF route is /api/v1/education/
+      _uri(
+        '/api/v1/educations/',
+      ), // Adjust path if your DRF route is /api/v1/education/
       headers: const {'Accept': 'application/json'},
     );
     _ensureSuccess(response);

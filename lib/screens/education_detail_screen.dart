@@ -21,9 +21,8 @@ class EducationDetailScreen extends StatelessWidget {
           children: [
             Text(
               education.title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Chip(
@@ -44,9 +43,8 @@ class EducationDetailScreen extends StatelessWidget {
               const SizedBox(height: 24),
               Text(
                 'ID: ${education.id}',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.grey,
-                    ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Colors.grey),
               ),
             ],
           ],

@@ -20,9 +20,7 @@ class LeftDrawer extends StatelessWidget {
       child: ListView(
         children: [
           const DrawerHeader(
-            decoration: BoxDecoration(
-              color: Colors.indigo,
-            ),
+            decoration: BoxDecoration(color: Colors.indigo),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -39,10 +37,7 @@ class LeftDrawer extends StatelessWidget {
                 Text(
                   'Showcase your projects & achievements',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white70,
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.white70),
                 ),
               ],
             ),
@@ -53,9 +48,7 @@ class LeftDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute<void>(
-                  builder: (_) => MyHomePage(),
-                ),
+                MaterialPageRoute<void>(builder: (_) => MyHomePage()),
               );
             },
           ),
@@ -95,9 +88,7 @@ class LeftDrawer extends StatelessWidget {
                 final messenger = ScaffoldMessenger.of(context);
                 navigator.pop(); // Tutup drawer terlebih dahulu
                 final loggedIn = await navigator.push<bool>(
-                  MaterialPageRoute<bool>(
-                    builder: (_) => const LoginScreen(),
-                  ),
+                  MaterialPageRoute<bool>(builder: (_) => const LoginScreen()),
                 );
                 if (loggedIn == true) {
                   messenger.showSnackBar(
