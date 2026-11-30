@@ -15,15 +15,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // MultiProvider wraps the app and injects a collection of Provider objects.
-    // We usually use Provider object to pass one or more frequently reused objects such as API client or authentication state to the widgets in the tree.
     return MultiProvider(
       providers: [
         Provider.value(value: apiClient),
         ChangeNotifierProvider(create: (_) => AuthState(apiClient)),
       ],
       child: MaterialApp(
-        // ... existing title and theme configuration ...
+        title: 'MyPortfolio',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+          useMaterial3: true,
+        ),
         home: MyHomePage(),
       ),
     );

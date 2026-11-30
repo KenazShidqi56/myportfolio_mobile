@@ -1,13 +1,11 @@
 import 'dart:convert';
-
 import 'package:http/http.dart' as http;
 import 'package:myportfolio_mobile/config.dart';
+import 'package:myportfolio_mobile/models/education.dart';
 import 'package:myportfolio_mobile/models/project.dart';
 
-/// Exception thrown when an API request returns a non-2xx status code.
 class ApiException implements Exception {
   const ApiException(this.statusCode, this.message);
-
   final int statusCode;
   final String message;
 
@@ -15,10 +13,9 @@ class ApiException implements Exception {
   String toString() => 'ApiException($statusCode): $message';
 }
 
-/// HTTP client for the MyPortfolio Django REST Framework backend.
 class ApiClient {
   ApiClient({http.Client? client, this.baseUrl = apiBaseUrl})
-    : _client = client ?? http.Client();
+      : _client = client ?? http.Client();
 
   final http.Client _client;
   final String baseUrl;
@@ -91,5 +88,38 @@ class ApiClient {
       return;
     }
     throw ApiException(response.statusCode, response.body);
+  }
+
+  // --- Education Endpoints (Assignment 9) ---
+  Future<List<Education>> getEducations() async {
+    final response = await _client.get(
+      _uri('/api/v1/educations/'), // Adjust path if your DRF route is /api/v1/education/
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+
+    final decoded = jsonDecode(response.body) as List<dynamic>;
+    return decoded
+        .map((item) => Education.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Education> createEducation(
+    Education education, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/educations/'), // Adjust path if needed
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Token $token',
+      },
+      body: jsonEncode(education.toJson()),
+    );
+    _ensureSuccess(response);
+
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    return Education.fromJson(decoded);
   }
 }

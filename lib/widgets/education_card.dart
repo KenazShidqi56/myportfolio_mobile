@@ -1,5 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:myportfolio_mobile/screens/education_form.dart';
+import 'package:myportfolio_mobile/screens/education_list_screen.dart';
+import 'package:myportfolio_mobile/screens/project_form.dart';
+import 'package:myportfolio_mobile/screens/project_list_screen.dart';
+import 'package:myportfolio_mobile/widgets/auth_guard.dart';
 import 'package:myportfolio_mobile/widgets/project_card.dart';
 
 class ItemCard extends StatelessWidget {
@@ -13,19 +17,28 @@ class ItemCard extends StatelessWidget {
       color: item.color,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
-        onTap: () {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text("You have pressed button ${item.name}!")),
-            );
+        onTap: () async {
+          final navigator = Navigator.of(context);
 
-          if (item.name == "Add Education") {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const EducationFormPage(),
-              ),
+          if (item.name == "Look Education") {
+            navigator.push(
+              MaterialPageRoute(builder: (_) => const EducationListScreen()),
+            );
+          } else if (item.name == "Add Education") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed) return;
+            navigator.push(
+              MaterialPageRoute(builder: (_) => const EducationFormPage()),
+            );
+          } else if (item.name == "Look Project") {
+            navigator.push(
+              MaterialPageRoute(builder: (_) => const ProjectListScreen()),
+            );
+          } else if (item.name == "Add Project") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed) return;
+            navigator.push(
+              MaterialPageRoute(builder: (_) => const ProjectFormPage()),
             );
           }
         },

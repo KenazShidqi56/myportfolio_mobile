@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:myportfolio_mobile/widgets/left_drawer.dart';
 import 'package:myportfolio_mobile/widgets/project_card.dart';
 
@@ -11,9 +11,9 @@ class MyHomePage extends StatelessWidget {
 
   final List<ItemHomepage> items = [
     ItemHomepage("Look Project", Icons.folder, Colors.blue),
+    ItemHomepage("Look Education", Icons.school, Colors.indigo),
     ItemHomepage("Add Education", Icons.add_circle, Colors.deepPurple),
     ItemHomepage("Add Project", Icons.add_circle, Colors.cyan),
-    ItemHomepage("Logout", Icons.logout, Colors.teal),
   ];
 
   @override
